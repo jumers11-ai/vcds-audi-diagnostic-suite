@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "source": "docs/wwdiag/00-repository-audit.md",
+  "audited_commit": "e3bd623a27fc7d7aa22c769ac965bc6fdbe26c44",
+  "statuses": {
+    "EXISTING": "Works as shipped, self-contained.",
+    "EXISTING_NEEDS_REFACTOR": "Works, but had to be restructured (globals, print, monolith, wrong paths, single transport).",
+    "PARTIAL": "Incomplete or fragmented (missing files, needs hardware, placeholder logic); usable parts or data exist.",
+    "FUTURE": "Not in the repository. README claim or product goal only. Not implemented.",
+    "UNKNOWN": "Cannot be determined from the repository alone."
+  },
+  "safety": {
+    "read": "Reads only.",
+    "write": "Changes ECU state; explicit user confirmation required.",
+    "dangerous": "Coding, adaptation, security access, actuator control, basic settings, write/programming; explicit confirmation required.",
+    "none": "Not a vehicle operation."
+  },
+  "wwdiag_states": {
+    "integrated": "Available through the WWDIAG engine and UI.",
+    "reference": "Kept in the repository as reference / native code; not runnable from WWDIAG.",
+    "planned": "Not integrated yet; see roadmap.",
+    "not_migrated": "Deliberately not migrated (superseded, unsafe or misleading); kept under legacy/."
+  },
+  "pages": {
+    "dashboard": "Dashboard",
+    "connection": "Connection",
+    "vehicle": "Vehicle",
+    "scan": "Scan",
+    "live": "Live data",
+    "dtc": "Trouble codes",
+    "sessions": "Sessions",
+    "library": "Library",
+    "emulator": "Simulator",
+    "logs": "Logs",
+    "roadmap": "Roadmap"
+  },
+  "capabilities": [
+    {"id": "comm.tcp.elm327", "title": "Wi-Fi ELM327 over TCP", "module": "comm", "category": "interface", "status": "EXISTING_NEEDS_REFACTOR", "safety": "read", "origin": ["obd/obd_scan.py"], "verified": "V", "ui_page": "connection", "wwdiag_state": "integrated", "notes": "Default hosts 192.168.0.10/192.168.1.1/192.168.4.1/192.168.0.1, ports 35000/23."},
+    {"id": "comm.serial.elm327", "title": "Serial / COM ELM327", "module": "comm", "category": "interface", "status": "EXISTING_NEEDS_REFACTOR", "safety": "read", "origin": ["obd/dtc_lookup.py", "obd/live_diagnostic_commands.py"], "verified": "V", "ui_page": "connection", "wwdiag_state": "integrated", "notes": "Verified against an emulator pty; 38400 baud default."},
+    {"id": "comm.bluetooth.linux", "title": "Linux Bluetooth ELM327 pairing/binding", "module": "comm", "category": "interface", "status": "PARTIAL", "safety": "none", "origin": ["obd/adapter_connection.py", "obd/adapter_initialization.py"], "verified": "I", "ui_page": null, "wwdiag_state": "not_migrated", "notes": "Linux only; passes the sudo password through a shell. On Windows a paired ELM327 appears as a COM port."},
+    {"id": "comm.socketcan.isotp", "title": "SocketCAN + ISO-TP tools", "module": "comm", "category": "interface", "status": "PARTIAL", "safety": "read", "origin": ["can/"], "verified": "V", "ui_page": null, "wwdiag_state": "reference", "notes": "isotpsend and isotptun build; isotpdump needs terminal.h; isotprecv needs newer kernel headers. Linux only."},
+    {"id": "comm.j2534", "title": "J2534 PassThru", "module": "comm", "category": "interface", "status": "UNKNOWN", "safety": "none", "origin": ["udsoncan/connections.py"], "verified": "U", "ui_page": null, "wwdiag_state": "planned", "notes": "J2534Connection exists in the udsoncan snapshot; needs a Windows DLL and the upstream package."},
+    {"id": "comm.kline.mcu", "title": "K-line via Arduino/ESP/RP2040", "module": "comm", "category": "interface", "status": "PARTIAL", "safety": "none", "origin": ["kwp1281/"], "verified": "I", "ui_page": null, "wwdiag_state": "reference", "notes": "MCU firmware source; four library headers are missing."},
+    {"id": "comm.kline.pc", "title": "K-line from a PC (KKL cable)", "module": "comm", "category": "interface", "status": "FUTURE", "safety": "none", "origin": [], "verified": "-", "ui_page": "roadmap", "wwdiag_state": "planned", "notes": "No host implementation exists."},
+    {"id": "comm.hexv2", "title": "Ross-Tech Hex-V2 / clone cables", "module": "comm", "category": "interface", "status": "FUTURE", "safety": "none", "origin": ["README.md"], "verified": "-", "ui_page": "roadmap", "wwdiag_state": "planned", "notes": "README claim only; no driver or protocol code in the repository."},
+    {"id": "comm.emulator.tcp", "title": "ELM327 emulator endpoint (TCP / pty)", "module": "emulator", "category": "interface", "status": "EXISTING_NEEDS_REFACTOR", "safety": "none", "origin": ["obd/elm.py"], "verified": "V", "ui_page": "emulator", "wwdiag_state": "integrated", "notes": "Not runnable as laid out; runs once packaged as the elm package."},
+
+    {"id": "proto.elm327.at", "title": "ELM327 AT handshake and protocol fallback (ATSP6 > ATSP7 > ATSP0)", "module": "protocols", "category": "protocol", "status": "EXISTING_NEEDS_REFACTOR", "safety": "read", "origin": ["obd/obd_scan.py"], "verified": "V", "ui_page": "connection", "wwdiag_state": "integrated", "notes": ""},
+    {"id": "proto.isotp.reassembly", "title": "ISO-TP single/first/consecutive frame reassembly", "module": "protocols", "category": "protocol", "status": "EXISTING", "safety": "none", "origin": ["obd/obd_decode.py", "obd/obd_pids.py"], "verified": "V", "ui_page": null, "wwdiag_state": "integrated", "notes": ""},
+    {"id": "proto.obd2.mode01", "title": "OBD-II Mode 01 discovery and decoding (122 decoders)", "module": "protocols", "category": "protocol", "status": "EXISTING", "safety": "read", "origin": ["obd/obd_pids.py"], "verified": "V", "ui_page": "live", "wwdiag_state": "integrated", "notes": "PID name table contains 86 placeholder names."},
+    {"id": "proto.obd2.mode09", "title": "OBD-II Mode 09 (VIN, CALID, CVN, ECU name)", "module": "protocols", "category": "protocol", "status": "EXISTING", "safety": "read", "origin": ["obd/obd_pids.py", "obd/obd_decode.py"], "verified": "V", "ui_page": "vehicle", "wwdiag_state": "integrated", "notes": ""},
+    {"id": "proto.obd2.mode02", "title": "OBD-II Mode 02 freeze frame", "module": "protocols", "category": "protocol", "status": "PARTIAL", "safety": "read", "origin": ["obd/obd_scan.py"], "verified": "V", "ui_page": "scan", "wwdiag_state": "integrated", "notes": "Raw capture only, not decoded."},
+    {"id": "proto.obd2.mode06", "title": "OBD-II Mode 06 on-board monitor tests", "module": "protocols", "category": "protocol", "status": "PARTIAL", "safety": "read", "origin": ["obd/obd_scan.py"], "verified": "V", "ui_page": "scan", "wwdiag_state": "integrated", "notes": "Discovery and raw dump only; the emulator omits the MID echo, so 0 MIDs were found."},
+    {"id": "proto.uds.client", "title": "UDS (ISO 14229) client", "module": "uds", "category": "protocol", "status": "PARTIAL", "safety": "dangerous", "origin": ["udsoncan/client.py"], "verified": "V", "ui_page": "roadmap", "wwdiag_state": "planned", "notes": "Vendored copy is not importable (15 of about 54 modules). The PyPI package (MIT) is the real dependency; no WWDIAG wrapper yet."},
+    {"id": "proto.uds.over_elm327", "title": "UDS through ELM327 headers", "module": "uds", "category": "protocol", "status": "FUTURE", "safety": "dangerous", "origin": ["obd/obd_message.py"], "verified": "-", "ui_page": "roadmap", "wwdiag_state": "planned", "notes": "The emulator serves UDS and udsoncan accepts custom connections, but no bridge exists."},
+    {"id": "proto.kwp1281", "title": "KWP1281 (K-line, VAG legacy)", "module": "kwp1281", "category": "protocol", "status": "PARTIAL", "safety": "dangerous", "origin": ["kwp1281/KLineKWP1281Lib.cpp", "kwp1281/kw1281.c"], "verified": "I", "ui_page": "roadmap", "wwdiag_state": "reference", "notes": "MCU firmware only; GPL-3.0 (library) / Apache-2.0 (Zephyr app)."},
+    {"id": "proto.kwp2000", "title": "KWP2000 / ISO 14230 client", "module": "kwp1281", "category": "protocol", "status": "FUTURE", "safety": "dangerous", "origin": [], "verified": "-", "ui_page": "roadmap", "wwdiag_state": "planned", "notes": "Only timing-parameter emulation exists."},
+    {"id": "proto.can.dbc", "title": "CAN signal decoding from DBC", "module": "protocols", "category": "protocol", "status": "PARTIAL", "safety": "none", "origin": ["vag/vw_pq.dbc"], "verified": "V", "ui_page": "library", "wwdiag_state": "planned", "notes": "Data present (86 messages, 1331 signals); no parser in the repository."},
+
+    {"id": "diag.identify.vehicle", "title": "Vehicle identification (VIN, calibration ID, CVN, ECU name)", "module": "diagnostics", "category": "operation", "status": "EXISTING", "safety": "read", "origin": ["obd/obd_scan.py", "obd/obd_decode.py"], "verified": "V", "ui_page": "vehicle", "wwdiag_state": "integrated", "notes": ""},
+    {"id": "diag.scan.full", "title": "Full OBD-II scan (Mode 01/02/03/06/07/09/0A)", "module": "diagnostics", "category": "operation", "status": "EXISTING_NEEDS_REFACTOR", "safety": "read", "origin": ["obd/obd_scan.py"], "verified": "V", "ui_page": "scan", "wwdiag_state": "integrated", "notes": "76 commands against the emulator; ends with exit code 0."},
+    {"id": "diag.live.monitor", "title": "Live PID monitor with JSONL recording", "module": "diagnostics", "category": "operation", "status": "EXISTING_NEEDS_REFACTOR", "safety": "read", "origin": ["obd/obd_scan.py"], "verified": "V", "ui_page": "live", "wwdiag_state": "integrated", "notes": "Stopped only by Ctrl+C in the original."},
+    {"id": "diag.dtc.read", "title": "Read stored, pending and permanent DTCs", "module": "diagnostics", "category": "operation", "status": "EXISTING", "safety": "read", "origin": ["obd/obd_decode.py"], "verified": "V", "ui_page": "dtc", "wwdiag_state": "integrated", "notes": "obd_decode.parse_dtcs is the correct parser; DTCHandler._parse_dtcs is defective."},
+    {"id": "diag.dtc.clear.obd", "title": "Clear DTCs (Mode 04)", "module": "diagnostics", "category": "operation", "status": "EXISTING_NEEDS_REFACTOR", "safety": "write", "origin": ["obd/dtc_lookup.py"], "verified": "V", "ui_page": "dtc", "wwdiag_state": "integrated", "notes": "Original never recognised the positive reply 44."},
+    {"id": "diag.mode22.brand", "title": "Brand-specific DTC read/clear (Mode 22)", "module": "diagnostics", "category": "operation", "status": "PARTIAL", "safety": "write", "origin": ["obd/mode22_support.py"], "verified": "I", "ui_page": "roadmap", "wwdiag_state": "not_migrated", "notes": "Placeholder: fabricates codes, clear always returns True."},
+    {"id": "diag.uds.services", "title": "UDS session/DTC/DID/IO/routine/memory/transfer services", "module": "uds", "category": "operation", "status": "PARTIAL", "safety": "dangerous", "origin": ["udsoncan/client.py"], "verified": "I", "ui_page": "roadmap", "wwdiag_state": "planned", "notes": "Available through the upstream library; not integrated."},
+    {"id": "diag.kwp1281.read", "title": "KWP1281 identification, faults, measuring blocks, ROM, adaptation read", "module": "kwp1281", "category": "operation", "status": "PARTIAL", "safety": "read", "origin": ["kwp1281/KLineKWP1281Lib.h"], "verified": "I", "ui_page": "roadmap", "wwdiag_state": "reference", "notes": "MCU only."},
+    {"id": "diag.kwp1281.clear", "title": "KWP1281 clear faults", "module": "kwp1281", "category": "operation", "status": "PARTIAL", "safety": "write", "origin": ["kwp1281/KLineKWP1281Lib.h"], "verified": "I", "ui_page": "roadmap", "wwdiag_state": "reference", "notes": ""},
+    {"id": "diag.kwp1281.coding", "title": "KWP1281 login, recode, adapt, basic settings, output tests", "module": "kwp1281", "category": "operation", "status": "PARTIAL", "safety": "dangerous", "origin": ["kwp1281/KLineKWP1281Lib.h"], "verified": "I", "ui_page": "roadmap", "wwdiag_state": "reference", "notes": ""},
+    {"id": "diag.coding.tools", "title": "Long-coding compare, PR-code lookup, SVM XOR keys, OBDeleven backup conversion", "module": "coding", "category": "operation", "status": "FUTURE", "safety": "dangerous", "origin": ["README.md"], "verified": "-", "ui_page": "roadmap", "wwdiag_state": "planned", "notes": "README 'tooling direction' only."},
+
+    {"id": "data.dtc.generic", "title": "Generic DTC text (38 codes)", "module": "data", "category": "data", "status": "PARTIAL", "safety": "none", "origin": ["assets/dtc_db.json"], "verified": "V", "ui_page": "library", "wwdiag_state": "integrated", "notes": "P0001-P0038 only."},
+    {"id": "data.dtc.audi", "title": "Audi DTC text (539 codes)", "module": "data", "category": "data", "status": "EXISTING", "safety": "none", "origin": ["assets/audi_dtc.json"], "verified": "V", "ui_page": "library", "wwdiag_state": "integrated", "notes": ""},
+    {"id": "data.dtc.volkswagen", "title": "Volkswagen DTC text (191 codes)", "module": "data", "category": "data", "status": "EXISTING", "safety": "none", "origin": ["assets/volkswagen_dtc.json"], "verified": "V", "ui_page": "library", "wwdiag_state": "integrated", "notes": "182 of 190 overlapping codes are worded differently from Audi; both are shown."},
+    {"id": "data.dtc.vag_kwp", "title": "VAG KWP1281 fault descriptions (4825 rows)", "module": "data", "category": "data", "status": "EXISTING", "safety": "none", "origin": ["kwp1281/fault_code_description_EN.h"], "verified": "V", "ui_page": "library", "wwdiag_state": "integrated", "notes": "GPL-3.0 upstream data; parsed read-only from the original header."},
+    {"id": "data.dtc.vag_obd", "title": "VAG OBD-style fault descriptions (4571 rows)", "module": "data", "category": "data", "status": "EXISTING", "safety": "none", "origin": ["kwp1281/OBD_fault_code_description_EN.h"], "verified": "V", "ui_page": "library", "wwdiag_state": "integrated", "notes": ""},
+    {"id": "data.dtc.elaboration", "title": "Fault elaboration text (83 strings)", "module": "data", "category": "data", "status": "EXISTING", "safety": "none", "origin": ["kwp1281/fault_code_elaboration_EN.h"], "verified": "V", "ui_page": "library", "wwdiag_state": "integrated", "notes": ""},
+    {"id": "data.uds.ecu_ids", "title": "VAG UDS request/response CAN ID table (90 rows)", "module": "data", "category": "data", "status": "EXISTING", "safety": "none", "origin": ["docs/vag_uds_can_ids.md"], "verified": "V", "ui_page": "library", "wwdiag_state": "integrated", "notes": "Parsed from the Markdown file at runtime; the file remains the single source."},
+    {"id": "data.profiles", "title": "Vehicle profiles", "module": "data", "category": "data", "status": "EXISTING_NEEDS_REFACTOR", "safety": "none", "origin": ["obd/obd_vehicles.py"], "verified": "V", "ui_page": "connection", "wwdiag_state": "integrated", "notes": "Shipped profiles are EXEED VX and Honda Civic 2013; a neutral generic_obd2 profile is added. No VAG profile exists."},
+
+    {"id": "files.session.json", "title": "Session JSON (schema v2), TXT report, LOG, DONE, JSONL index, dated archive", "module": "files", "category": "format", "status": "EXISTING_NEEDS_REFACTOR", "safety": "none", "origin": ["obd/obd_scan.py", "obd/obd_decode.py"], "verified": "V", "ui_page": "sessions", "wwdiag_state": "integrated", "notes": ""},
+    {"id": "files.session.live_jsonl", "title": "Live samples JSONL", "module": "files", "category": "format", "status": "EXISTING", "safety": "none", "origin": ["obd/obd_scan.py"], "verified": "V", "ui_page": "live", "wwdiag_state": "integrated", "notes": ""},
+    {"id": "files.sessions.manage", "title": "Sessions list / compare / backfill / rebuild", "module": "files", "category": "operation", "status": "EXISTING_NEEDS_REFACTOR", "safety": "none", "origin": ["obd/obd-sessions.py"], "verified": "V", "ui_page": "sessions", "wwdiag_state": "integrated", "notes": "backfill rewrites the original JSON files."},
+    {"id": "files.export.csv", "title": "CSV export", "module": "files", "category": "format", "status": "FUTURE", "safety": "none", "origin": [], "verified": "-", "ui_page": "roadmap", "wwdiag_state": "planned", "notes": "No CSV anywhere in the repository."},
+    {"id": "files.bin.emulator_memory", "title": "Emulator memory image (mmap-input.bin / mmap-output.bin)", "module": "emulator", "category": "format", "status": "EXISTING", "safety": "none", "origin": ["obd/task_ecu_11F1.py"], "verified": "I", "ui_page": null, "wwdiag_state": "reference", "notes": "4 MiB window used by the emulator plugin."},
+
+    {"id": "log.action", "title": "Action log (text lines + in-memory entries)", "module": "logging", "category": "logging", "status": "EXISTING_NEEDS_REFACTOR", "safety": "none", "origin": ["obd/obd_scan.py"], "verified": "V", "ui_page": "logs", "wwdiag_state": "integrated", "notes": "Now the shared diagnostic log with sinks."},
+    {"id": "log.emulator", "title": "Emulator rotating log (elm.yaml)", "module": "logging", "category": "logging", "status": "EXISTING", "safety": "none", "origin": ["obd/elm.yaml"], "verified": "I", "ui_page": null, "wwdiag_state": "reference", "notes": ""},
+    {"id": "log.manager", "title": "utils.log_manager (opt-in session logging)", "module": "logging", "category": "logging", "status": "UNKNOWN", "safety": "none", "origin": ["obd/main_interface.py"], "verified": "U", "ui_page": null, "wwdiag_state": "not_migrated", "notes": "Referenced but the module is missing."},
+
+    {"id": "emu.elm327", "title": "ELM327 emulator (scenarios default/car/mt05/engineoff, multi-ECU, ISO-TP, UDS tasks)", "module": "emulator", "category": "emulator", "status": "EXISTING_NEEDS_REFACTOR", "safety": "none", "origin": ["obd/elm.py", "obd/obd_message.py", "obd/elm_interpreter.py"], "verified": "V", "ui_page": "emulator", "wwdiag_state": "integrated", "notes": "Toyota/Yamaha sample data, not VAG. Runs as a separate process."},
+    {"id": "emu.plugins", "title": "Emulator plugin tasks", "module": "emulator", "category": "emulator", "status": "PARTIAL", "safety": "none", "origin": ["obd/task_ecu_11F1.py"], "verified": "V", "ui_page": null, "wwdiag_state": "reference", "notes": "1 of 8 plugins present."},
+    {"id": "emu.elmcore.qt", "title": "Qt ELM327 core fragment", "module": "emulator", "category": "emulator", "status": "PARTIAL", "safety": "none", "origin": ["obd/ElmCore.cpp", "obd/ElmCore.h"], "verified": "I", "ui_page": null, "wwdiag_state": "reference", "notes": "Orphan: interface headers are missing."},
+
+    {"id": "test.udsoncan.connection", "title": "udsoncan connection tests", "module": "tests", "category": "test", "status": "PARTIAL", "safety": "none", "origin": ["udsoncan/test_connection.py"], "verified": "V", "ui_page": null, "wwdiag_state": "integrated", "notes": "Failed at collection as shipped; runs against the PyPI package with a UdsTest shim."},
+    {"id": "test.opendbc.mqb", "title": "opendbc VW MQB safety tests", "module": "tests", "category": "test", "status": "PARTIAL", "safety": "none", "origin": ["vag/test_volkswagen_mqb.py"], "verified": "V", "ui_page": null, "wwdiag_state": "reference", "notes": "Needs numpy, opendbc and a compiled libsafety."},
+
+    {"id": "gui.libre.tk", "title": "Libre Diagnostic Tk GUI", "module": "ui", "category": "gui", "status": "PARTIAL", "safety": "none", "origin": ["obd/app.py", "obd/main_interface.py", "obd/dtc_interface.py"], "verified": "V", "ui_page": null, "wwdiag_state": "not_migrated", "notes": "Cannot start: imports missing modules. Its flows are re-created as WWDIAG pages."}
+  ]
+}
