@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>WWDIAG.Infrastructure</RootNamespace>
+    <AssemblyName>WWDIAG.Infrastructure</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WWDIAG.Core\WWDIAG.Core.csproj" />
+  </ItemGroup>
+</Project>
