@@ -8,20 +8,13 @@ import re
 from pathlib import Path
 from typing import Any
 
-try:
-    from obd_pids import (
-        PID_01_NAMES,
-        decode_mode01_pid,
-        decode_mode09,
-        parse_supported_pids,
-        parse_supported_pids_from_response,
-    )
-except ImportError:
-    PID_01_NAMES = {}
-    decode_mode01_pid = None  # type: ignore[assignment,misc]
-    decode_mode09 = None  # type: ignore[assignment,misc]
-    parse_supported_pids = None  # type: ignore[assignment,misc]
-    parse_supported_pids_from_response = None  # type: ignore[assignment,misc]
+from .pids import (
+    PID_01_NAMES,
+    decode_mode01_pid,
+    decode_mode09,
+    parse_supported_pids,
+    parse_supported_pids_from_response,
+)
 
 SCHEMA_VERSION = 2
 
