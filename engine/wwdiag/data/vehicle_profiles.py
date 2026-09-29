@@ -63,6 +63,22 @@ class VehicleProfile:
 
 
 VEHICLE_PROFILES: dict[str, VehicleProfile] = {
+    # Added by WWDIAG: the shipped defaults are the original author's cars (EXEED VX, Honda Civic).
+    # Same OBD-II CAN behaviour, neutral naming, own dump sub-folder.
+    "generic_obd2": VehicleProfile(
+        id="generic_obd2",
+        display_name="Generic OBD-II vehicle",
+        make="",
+        model="",
+        year=None,
+        default_protocol="auto",
+        live_pids=LIVE_PIDS_SHARED,
+        dumps_subdir="generic",
+        preflight_notes=(
+            "Standard OBD-II over CAN: engine ECU answers on 7E8, a transmission ECU on 7E9 when present.",
+        ),
+        expected_ecus=("7E8",),
+    ),
     "exeed_vx": VehicleProfile(
         id="exeed_vx",
         display_name="EXEED VX",
@@ -96,7 +112,10 @@ VEHICLE_PROFILES: dict[str, VehicleProfile] = {
     ),
 }
 
+# Legacy default of the original CLI (kept so existing dump folders and workflows do not move).
 DEFAULT_VEHICLE_ID = "exeed_vx"
+# Default of the WWDIAG engine and UI.
+NEUTRAL_VEHICLE_ID = "generic_obd2"
 
 
 def vehicle_profile_ids() -> tuple[str, ...]:
