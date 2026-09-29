@@ -1,0 +1,4 @@
+# Runtime requirements of the WWDIAG engine (scanner, serial transport, session files, RPC worker)
+pyserial>=3.5
+# Needed only to run the bundled ELM327 emulator (simulator page / integration tests)
+pyyaml>=6

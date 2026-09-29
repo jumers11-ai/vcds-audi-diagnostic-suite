@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8
+# Optional: real UDS library (MIT) — used by the legacy udsoncan test and future UDS support
+udsoncan>=1.26,<2
+# Static checks of the C# layer (no .NET SDK needed)
+tree-sitter
+tree-sitter-c-sharp

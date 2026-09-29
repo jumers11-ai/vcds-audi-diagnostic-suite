@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wwdiag-engine"
+version = "0.1.0"
+description = "WWDIAG diagnostic engine: transports, ELM327/OBD-II protocol, diagnostic services, session files and a JSON-RPC worker for the desktop UI."
+requires-python = ">=3.10"
+dependencies = ["pyserial>=3.5"]
+
+[project.optional-dependencies]
+emulator = ["pyyaml>=6"]
+uds = ["udsoncan>=1.26,<2"]
+dev = ["pytest>=8", "pyyaml>=6", "udsoncan>=1.26,<2", "tree-sitter", "tree-sitter-c-sharp"]
+
+[project.scripts]
+wwdiag = "wwdiag.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["wwdiag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/engine"]
+markers = [
+  "integration: needs the ELM327 emulator subprocess (still runs offline, no car needed)",
+]
+addopts = "-p no:cacheprovider"
