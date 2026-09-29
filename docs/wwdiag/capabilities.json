@@ -16,7 +16,7 @@
     "none": "Not a vehicle operation."
   },
   "wwdiag_states": {
-    "integrated": "Available through the WWDIAG engine and UI.",
+    "integrated": "Available through the WWDIAG engine (JSON-RPC worker and command line). The desktop page for it belongs to the WPF app, which is still in progress.",
     "reference": "Kept in the repository as reference / native code; not runnable from WWDIAG.",
     "planned": "Not integrated yet; see roadmap.",
     "not_migrated": "Deliberately not migrated (superseded, unsafe or misleading); kept under legacy/."

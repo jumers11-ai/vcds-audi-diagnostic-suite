@@ -2,6 +2,18 @@
 
 Derived from the audit (`00-repository-audit.md`). Nothing here describes a feature that the repository does not contain; abstractions are allowed, fake behaviour is not.
 
+## Implementation status of this branch
+
+| Part | State |
+| --- | --- |
+| Engine (Python): `core`, `comm`, `protocols`, `diagnostics`, `data`, `files`, `logs`, `emulator`, `rpc`, `cli` | **Implemented and tested** — 205 tests pass, 9 skip with a stated reason (`tests/legacy/README.md`). Verified against the bundled emulator only; no real adapter or vehicle was available. |
+| Desktop C#: `WWDIAG.Core`, `WWDIAG.Infrastructure`, `WWDIAG.Application` | **Written, never compiled** (no .NET SDK could be obtained where this was authored). `tools/check_csharp.py` reports no syntax, using, duplicate-type or reference problems. |
+| Desktop WPF app `WWDIAG.App` | Only the design foundation exists (`Themes/`: tokens, control styles, icon set). **Not written:** project file, `App.xaml`, main window, views, code-behind, dialogs. |
+| xUnit tests for the C# layers | **Not written.** |
+| UDS, KWP1281 from a PC, Hex-V2, coding tools, CSV export | **Not implemented** (listed as FUTURE in `capabilities.json`). |
+
+The sections below describe the target design; where they say "UI" they mean the WPF app that is still to be finished.
+
 ## 1. Design decisions and why
 
 | # | Decision | Reason found in the audit |

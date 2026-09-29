@@ -140,7 +140,9 @@ PY_ARGS=(
 if [[ "$MODE_CHOICE" == "2" ]]; then
   PY_ARGS+=(--live --interval "$LIVE_INTERVAL")
 fi
-python3 "$ROOT/scripts/obd_scan.py" "${PY_ARGS[@]}"
+# WWDIAG: the scanner moved from scripts/obd_scan.py into the engine package (python -m wwdiag scan).
+# Extra arguments given to this script are passed through, e.g.  tools/obd-scan.sh --host 127.0.0.1 --port 35000
+PYTHONPATH="$ROOT/engine${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m wwdiag scan "${PY_ARGS[@]}" "$@"
 EXIT_CODE=$?
 set -u
 

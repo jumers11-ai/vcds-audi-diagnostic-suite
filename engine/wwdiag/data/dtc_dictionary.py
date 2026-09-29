@@ -1,6 +1,6 @@
 """DTC text dictionary over every table that exists in the repository.
 
-Sources (see audit §8): ``audi`` (539 codes), ``volkswagen`` (191), ``generic`` (38, P0001-P0038),
+Sources (see audit §8; files are under data/dtc and native/kwp1281): ``audi`` (539 codes), ``volkswagen`` (191), ``generic`` (38, P0001-P0038),
 ``vag_obd`` (4 571 VAG OBD-style codes) and ``vag_kwp`` (4 825 KWP1281 fault codes), plus 83
 elaboration strings.  Audi and Volkswagen word 182 of their 190 shared codes differently, so a
 lookup returns **all** candidates with their source instead of silently picking one.
@@ -20,10 +20,10 @@ from . import paths
 _OBD_CODE = re.compile(r"^([PCBU])([0-3])([0-9A-F]{3})$")
 
 SOURCE_LABELS = {
-    "audi": "Audi (P1xxx, assets/audi_dtc.json)",
-    "volkswagen": "Volkswagen (P1xxx, assets/volkswagen_dtc.json)",
+    "audi": "Audi (P1xxx, data/dtc/audi_dtc.json)",
+    "volkswagen": "Volkswagen (P1xxx, data/dtc/volkswagen_dtc.json)",
     "vag_obd": "VAG OBD-style table (KLineKWP1281Lib)",
-    "generic": "Generic (dtc_db.json, P0001-P0038 only)",
+    "generic": "Generic (data/dtc/dtc_db.json, P0001-P0038 only)",
     "vag_kwp": "VAG KWP1281 fault codes (KLineKWP1281Lib)",
 }
 _LOOKUP_ORDER = ("audi", "volkswagen", "vag_obd", "generic")
