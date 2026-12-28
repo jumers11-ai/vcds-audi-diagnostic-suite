@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# WWDIAG runtime data — sessions contain VINs and DTC history: never commit them
+obd-dumps/
+wwdiag-data/
+*.live.jsonl
+elm.log*
+mmap-input.bin
+mmap-output.bin
+audit.jsonl
+engine.log.jsonl
