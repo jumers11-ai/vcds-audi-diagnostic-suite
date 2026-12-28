@@ -40,7 +40,7 @@ class BluetoothTransport(
     private var input: InputStream? = null
     private var output: OutputStream? = null
 
-    @SuppressLint("MissingPermission")
+    @get:SuppressLint("MissingPermission")
     override val label: String
         get() = runCatching { device.name ?: device.address }.getOrDefault(device.address)
 
