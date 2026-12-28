@@ -16,6 +16,31 @@ Python runtime.
 | Modules | 90 VAG modules from the CAN-ID table, per-module UDS `19 02 08` scan |
 | Terminal | Raw AT/OBD commands with the adapter's replies |
 
+## Demo mode
+
+Connect → *Demo mode* runs the entire app against an in-process ELM327
+simulator, so the screens can be exercised without an adapter or a vehicle. It
+is the on-device counterpart of `wwdiag emulator` (`engine/vendor/elm`): same
+scenario names, same ECU addresses, same frame shape.
+
+| Scenario | What it simulates |
+| --- | --- |
+| `engineoff` | Ignition on, engine not running — zero RPM, 12.3 V, no VIN |
+| `default` | Generic OBD-II ECU, engine running, no stored codes, UDS refused with NRC 0x31 |
+| `car` | Audi-style car: stored faults, VIN, multi-responder bus, UDS answers on engine / dash / ABS |
+
+Values move with elapsed time rather than sitting still: coolant warms from
+ambient toward 90 °C over about three minutes, and speed follows a two-minute
+drive cycle with RPM and throttle tracking it.
+
+The demo codes are chosen so the bundled tables actually describe them —
+`P1136` sits in both the Audi and VW tables (so brand precedence is visible),
+`P1101` is Audi-only, `P0036` is in the generic table only.
+
+A simulated session is flagged in the UI with a banner and in the session log
+with `"simulated": true`, so its JSONL is never mistaken for measurements taken
+from a car.
+
 ## Where the logic comes from
 
 The protocol behaviour is ported from code already in this repository, not
@@ -27,6 +52,8 @@ invented:
 | `ObdPids.kt` | `engine/wwdiag/protocols/obd2/pids.py` and `decode.py` — Mode 01 PID names and formulas |
 | `Dtc.kt` | `legacy/udsoncan_partial/ReadDTCInformation.py` — UDS `19 02` record layout, status bits, NRC names |
 | `Transport.kt` | `engine/wwdiag/comm/` — the TCP/serial transport split, here as Bluetooth SPP and TCP |
+| `IsoTp.kt` | ISO 15765-2 reassembly of ELM327 lines — VIN and UDS DTC lists do not fit one CAN frame |
+| `DemoTransport.kt` | `engine/vendor/elm` — the simulator's scenarios and response shapes, reimplemented in-process |
 | `VagModules.kt` | `docs/vag_uds_can_ids.md` via `app/src/main/assets/vag_uds_modules.json` |
 
 DTC text tables under `app/src/main/assets/` are copies of `data/dtc/*.json`.

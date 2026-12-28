@@ -44,24 +44,21 @@ object DtcDecoder {
     }
 
     /**
-     * Mode 03 / Mode 07 response.
-     * With ATH1 each line is `7E8 06 43 02 01 71 00 00`; the 0x43/0x47 byte
-     * marks the start of the DTC list.
+     * Mode 03 / Mode 07 response. The payload is `43 <count> <dtc pairs>`
+     * on CAN; older K-Line adapters omit the count byte.
      */
     fun parseMode03(lines: List<String>): List<DtcEntry> {
         val out = LinkedHashMap<String, DtcEntry>()
-        for (line in lines) {
-            val bytes = HexUtil.toBytes(line)
+        for (msg in IsoTp.reassemble(lines)) {
+            val bytes = msg.data
             val start = bytes.indexOfFirst { it == 0x43 || it == 0x47 }
             if (start < 0) continue
-            val ecu = HexUtil.detectEcu(line)
-            // Byte after the service id is the DTC count on CAN; skip it when odd-sized.
             var i = start + 1
-            val remaining = bytes.size - i
-            if (remaining % 2 == 1) i += 1
+            // An odd number of remaining bytes means the DTC count is present.
+            if ((bytes.size - i) % 2 == 1) i += 1
             while (i + 1 < bytes.size) {
                 fromBytes(bytes[i], bytes[i + 1])?.let { code ->
-                    out[code] = DtcEntry(code, "", "OBD-II Mode 03", ecu = ecu)
+                    out[code] = DtcEntry(code, "", "OBD-II Mode 03", ecu = msg.ecu)
                 }
                 i += 2
             }
@@ -70,25 +67,25 @@ object DtcDecoder {
     }
 
     /**
-     * UDS ReadDTCInformation (0x19 0x02) response: `59 02 <availMask>` then
-     * repeating 3-byte DTC + 1 status byte. Matches udsoncan/ReadDTCInformation.py.
+     * UDS ReadDTCInformation (0x19 0x02) response: `59 02 <availabilityMask>`
+     * followed by repeating 3-byte DTC plus 1 status byte.
+     * Matches legacy/udsoncan_partial/ReadDTCInformation.py.
      */
     fun parseUds1902(lines: List<String>): List<DtcEntry> {
         val out = LinkedHashMap<String, DtcEntry>()
-        for (line in lines) {
-            val bytes = HexUtil.toBytes(line)
+        for (msg in IsoTp.reassemble(lines)) {
+            val bytes = msg.data
             val start = bytes.indexOfFirst { it == 0x59 }
             if (start < 0 || start + 2 >= bytes.size) continue
             if (bytes[start + 1] != 0x02) continue
-            val ecu = HexUtil.detectEcu(line)
             var i = start + 3 // skip 59 02 <availability mask>
             while (i + 3 < bytes.size) {
                 val code = fromBytes(bytes[i], bytes[i + 1])
-                val ff = bytes[i + 2]
+                val failureType = bytes[i + 2]
                 val status = bytes[i + 3]
                 if (code != null) {
-                    val full = if (ff != 0) "$code-%02X".format(ff) else code
-                    out[full] = DtcEntry(code, "", "UDS 19 02", statusByte = status, ecu = ecu)
+                    val key = if (failureType != 0) "$code-%02X".format(failureType) else code
+                    out[key] = DtcEntry(code, "", "UDS 19 02", statusByte = status, ecu = msg.ecu)
                 }
                 i += 4
             }
@@ -98,8 +95,8 @@ object DtcDecoder {
 
     /** True when the ECU answered with a negative response (0x7F). */
     fun negativeResponse(lines: List<String>): String? {
-        for (line in lines) {
-            val bytes = HexUtil.toBytes(line)
+        for (msg in IsoTp.reassemble(lines)) {
+            val bytes = msg.data
             val i = bytes.indexOfFirst { it == 0x7F }
             if (i >= 0 && i + 2 < bytes.size) {
                 return "NRC 0x%02X on service 0x%02X (%s)".format(

@@ -31,7 +31,8 @@ data class DiagUiState(
     val polling: Boolean = false,
     val brand: DtcDatabase.Brand = DtcDatabase.Brand.AUDI,
     val terminal: List<String> = emptyList(),
-    val sessionPath: String = ""
+    val sessionPath: String = "",
+    val demoScenario: DemoTransport.Scenario? = null
 )
 
 class DiagViewModel(app: Application) : AndroidViewModel(app) {
@@ -70,6 +71,10 @@ class DiagViewModel(app: Application) : AndroidViewModel(app) {
     fun connectWifi(host: String, port: Int) =
         connect(WifiTransport(host, port))
 
+    /** Runs the whole session against the built-in simulator: no adapter, no car. */
+    fun connectDemo(scenario: DemoTransport.Scenario) =
+        connect(DemoTransport(scenario))
+
     private fun connect(t: Transport) {
         disconnect()
         _ui.update { it.copy(conn = ConnState.CONNECTING, statusLine = "Opening ${t.label}...") }
@@ -80,7 +85,11 @@ class DiagViewModel(app: Application) : AndroidViewModel(app) {
                 val e = Elm327(t)
                 elm = e
                 term("--- connected to ${t.label} ---")
-                log.append("connect", mapOf("adapter" to t.label))
+                // Mark simulated sessions, so a log is never mistaken for real measurements.
+                log.append(
+                    "connect",
+                    mapOf("adapter" to t.label, "simulated" to (t is DemoTransport))
+                )
 
                 val ok = e.initialize { cmd, resp ->
                     term("> $cmd")
@@ -94,6 +103,7 @@ class DiagViewModel(app: Application) : AndroidViewModel(app) {
                         adapterLabel = t.label,
                         protocolOk = ok,
                         voltage = volts,
+                        demoScenario = (t as? DemoTransport)?.scenario,
                         statusLine = if (ok) "Adapter ready, bus responding"
                         else "Adapter ready, but no bus response (ignition off?)"
                     )
@@ -120,7 +130,8 @@ class DiagViewModel(app: Application) : AndroidViewModel(app) {
                 conn = ConnState.DISCONNECTED,
                 statusLine = "Not connected",
                 polling = false,
-                metrics = emptyMap()
+                metrics = emptyMap(),
+                demoScenario = null
             )
         }
     }
@@ -253,11 +264,20 @@ class DiagViewModel(app: Application) : AndroidViewModel(app) {
                 val r = e.send("0902", timeoutMs = 6_000)
                 term("> 09 02")
                 r.lines.forEach { term("  $it") }
-                val chars = r.lines.flatMap { HexUtil.toBytes(it) }
-                    .filter { it in 0x20..0x7E }
-                    .map { it.toChar() }
-                    .joinToString("")
-                val vin = Regex("[A-HJ-NPR-Z0-9]{17}").find(chars.uppercase())?.value
+                // 09 02 comes back as ISO-TP: 49 02 01 then 17 VIN characters.
+                val vin = IsoTp.reassemble(r.lines)
+                    .asSequence()
+                    .mapNotNull { msg ->
+                        val i = msg.data.indexOfFirst { it == 0x49 }
+                        if (i < 0 || i + 2 >= msg.data.size || msg.data[i + 1] != 0x02) null
+                        else msg.data.drop(i + 3)
+                            .filter { it in 0x20..0x7E }
+                            .map { it.toChar() }
+                            .joinToString("")
+                            .uppercase()
+                    }
+                    .mapNotNull { Regex("[A-HJ-NPR-Z0-9]{17}").find(it)?.value }
+                    .firstOrNull()
                 _ui.update { it.copy(vin = vin ?: "not returned") }
                 log.append("vin", mapOf("vin" to vin))
             } catch (ex: Exception) {

@@ -105,6 +105,20 @@ private fun TopBar(ui: DiagUiState) {
             Spacer(Modifier.weight(1f))
             ui.voltage?.let { Text("%.1f V".format(it), fontSize = 14.sp, color = dotColor) }
         }
+        ui.demoScenario?.let { sc ->
+            Spacer(Modifier.height(6.dp))
+            Surface(
+                color = Color(0xFF3E2723),
+                shape = RoundedCornerShape(6.dp)
+            ) {
+                Text(
+                    "SIMULATION \u2014 scenario \"${sc.label}\". No adapter, no vehicle; all values are generated.",
+                    fontSize = 10.sp,
+                    color = Color(0xFFFFCC80),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                )
+            }
+        }
         Spacer(Modifier.height(4.dp))
         Text(
             ui.statusLine,
@@ -125,6 +139,27 @@ private fun ConnectScreen(vm: DiagViewModel, ui: DiagUiState) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
 
+        SectionTitle("Demo mode (no hardware)")
+        Text(
+            "Runs the whole app against a built-in ELM327 simulator \u2014 the on-device " +
+                "counterpart of `wwdiag emulator`. Values are generated, not measured.",
+            fontSize = 11.sp, color = Color(0xFF90A4AE)
+        )
+        Spacer(Modifier.height(8.dp))
+        DemoTransport.Scenario.entries.forEach { sc ->
+            OutlinedButton(
+                onClick = { vm.connectDemo(sc) },
+                enabled = ui.conn != ConnState.CONNECTING,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)
+            ) {
+                Column(Modifier.fillMaxWidth()) {
+                    Text(sc.label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(sc.description, fontSize = 10.sp, color = Color(0xFF90A4AE))
+                }
+            }
+        }
+
+        Spacer(Modifier.height(24.dp))
         SectionTitle("Vehicle brand")
         Row {
             DtcDatabase.Brand.entries.forEach { b ->
