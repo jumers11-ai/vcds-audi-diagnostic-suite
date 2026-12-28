@@ -63,6 +63,7 @@ Reference data shipped in the repository: 539 Audi and 191 Volkswagen P1xxx text
 engine/            Python engine (package wwdiag): core, comm, protocols, diagnostics, data, files, logs,
                    emulator, rpc, cli — plus vendor/elm (the ELM327 emulator, run as a separate process)
 desktop/           C# / .NET 8: WWDIAG.Core, .Infrastructure, .Application (+ WWDIAG.App/Themes)
+mobile/            Android client (Kotlin + Jetpack Compose), talks to the adapter directly — see mobile/README.md
 data/              DTC tables, CAN database, icons
 native/            firmware / C sources kept as reference: kwp1281, can-utils ISO-TP tools, Qt ELM core
 reference/         opendbc safety headers (openpilot, not diagnostics)

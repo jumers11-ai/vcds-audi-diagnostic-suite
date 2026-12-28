@@ -1,0 +1,634 @@
+{
+ "modules": [
+  {
+   "name": "LL_ParkiAssis2UDS",
+   "request": "0x70A",
+   "response": "0x774",
+   "requestAll": "0x70A",
+   "responseAll": "0x774"
+  },
+  {
+   "name": "LL_HighBeamAssisUDS",
+   "request": "0x730",
+   "response": "0x79A",
+   "requestAll": "0x730/0x748",
+   "responseAll": "0x79A/0x7B2"
+  },
+  {
+   "name": "LL_SpeciFunct2UDS",
+   "request": "0x72B",
+   "response": "0x795",
+   "requestAll": "0x72B",
+   "responseAll": "0x795"
+  },
+  {
+   "name": "LL_EnginContrModul1UDS",
+   "request": "0x7E0",
+   "response": "0x7E8",
+   "requestAll": "0x7E0",
+   "responseAll": "0x7E8"
+  },
+  {
+   "name": "LL_EnginContrModul2UDS",
+   "request": "0x7E2",
+   "response": "0x7EA",
+   "requestAll": "0x7E2",
+   "responseAll": "0x7EA"
+  },
+  {
+   "name": "LL_TransContrModulUDS",
+   "request": "0x7E1",
+   "response": "0x7E9",
+   "requestAll": "0x7E1",
+   "responseAll": "0x7E9"
+  },
+  {
+   "name": "LL_AllWheelContrUDS",
+   "request": "0x70F",
+   "response": "0x779",
+   "requestAll": "0x70F/0x71D",
+   "responseAll": "0x779/0x787"
+  },
+  {
+   "name": "LL_LockElectUDS",
+   "request": "0x71E",
+   "response": "0x788",
+   "requestAll": "0x71E",
+   "responseAll": "0x788"
+  },
+  {
+   "name": "LL_Brake1UDS",
+   "request": "0x713",
+   "response": "0x77D",
+   "requestAll": "0x713",
+   "responseAll": "0x77D"
+  },
+  {
+   "name": "LL_AdaptCruisContrUDS",
+   "request": "0x757",
+   "response": "0x7C1",
+   "requestAll": "0x757",
+   "responseAll": "0x7C1"
+  },
+  {
+   "name": "LL_SteerAngleSendeUDS",
+   "request": "0x751",
+   "response": "0x7BB",
+   "requestAll": "0x751",
+   "responseAll": "0x7BB"
+  },
+  {
+   "name": "LL_WheelDampeElectUDS",
+   "request": "0x772",
+   "response": "0x7DC",
+   "requestAll": "0x772",
+   "responseAll": "0x7DC"
+  },
+  {
+   "name": "LL_RideContrSysteUDS",
+   "request": "0x755",
+   "response": "0x7BF",
+   "requestAll": "0x755",
+   "responseAll": "0x7BF"
+  },
+  {
+   "name": "LL_KessyUDS",
+   "request": "0x732",
+   "response": "0x79C",
+   "requestAll": "0x732",
+   "responseAll": "0x79C"
+  },
+  {
+   "name": "LL_AirbaUDS",
+   "request": "0x715",
+   "response": "0x77F",
+   "requestAll": "0x715",
+   "responseAll": "0x77F"
+  },
+  {
+   "name": "LL_ImmobUDS",
+   "request": "0x711",
+   "response": "0x77B",
+   "requestAll": "0x711",
+   "responseAll": "0x77B"
+  },
+  {
+   "name": "LL_SeatAdjusPasseSideUDS",
+   "request": "0x74D",
+   "response": "0x7B7",
+   "requestAll": "0x74D",
+   "responseAll": "0x7B7"
+  },
+  {
+   "name": "LL_SteerColumElectUDS",
+   "request": "0x70C",
+   "response": "0x776",
+   "requestAll": "0x70C",
+   "responseAll": "0x776"
+  },
+  {
+   "name": "LL_ElectRoofContrUDS",
+   "request": "0x72D",
+   "response": "0x797",
+   "requestAll": "0x72D",
+   "responseAll": "0x797"
+  },
+  {
+   "name": "LL_DashBoardUDS",
+   "request": "0x714",
+   "response": "0x77E",
+   "requestAll": "0x714",
+   "responseAll": "0x77E"
+  },
+  {
+   "name": "LL_AirCondiUDS",
+   "request": "0x746",
+   "response": "0x7B0",
+   "requestAll": "0x746",
+   "responseAll": "0x7B0"
+  },
+  {
+   "name": "LL_AuxilParkiHeateUDS",
+   "request": "0x76A",
+   "response": "0x7D4",
+   "requestAll": "0x76A",
+   "responseAll": "0x7D4"
+  },
+  {
+   "name": "LL_ClimaContrUnitRearUDS",
+   "request": "0x71A",
+   "response": "0x784",
+   "requestAll": "0x71A",
+   "responseAll": "0x784"
+  },
+  {
+   "name": "LL_CentrElectUDS",
+   "request": "0x70E",
+   "response": "0x778",
+   "requestAll": "0x70E",
+   "responseAll": "0x778"
+  },
+  {
+   "name": "LL_GatewUDS",
+   "request": "0x710",
+   "response": "0x77A",
+   "requestAll": "0x710",
+   "responseAll": "0x77A"
+  },
+  {
+   "name": "LL_ActivSteerUDS",
+   "request": "0x716",
+   "response": "0x780",
+   "requestAll": "0x716",
+   "responseAll": "0x780"
+  },
+  {
+   "name": "LL_SteerColumLockiUDS",
+   "request": "0x731",
+   "response": "0x79B",
+   "requestAll": "0x731",
+   "responseAll": "0x79B"
+  },
+  {
+   "name": "LL_VehicPositDetecUDS",
+   "request": "0x750",
+   "response": "0x7BA",
+   "requestAll": "0x750",
+   "responseAll": "0x7BA"
+  },
+  {
+   "name": "LL_SlidiDoorLeftUDS",
+   "request": "0x733",
+   "response": "0x79D",
+   "requestAll": "0x733",
+   "responseAll": "0x79D"
+  },
+  {
+   "name": "LL_MediaPlayePosit1UDS",
+   "request": "0x770",
+   "response": "0x7DA",
+   "requestAll": "0x770",
+   "responseAll": "0x7DA"
+  },
+  {
+   "name": "LL_MediaPlayePosit3UDS",
+   "request": "0x76E",
+   "response": "0x7D8",
+   "requestAll": "0x76E",
+   "responseAll": "0x7D8"
+  },
+  {
+   "name": "LL_AirCondiComprUDS",
+   "request": "0x719",
+   "response": "0x783",
+   "requestAll": "0x719",
+   "responseAll": "0x783"
+  },
+  {
+   "name": "LL_TachoUDS",
+   "request": "0x771",
+   "response": "0x7DB",
+   "requestAll": "0x771",
+   "responseAll": "0x7DB"
+  },
+  {
+   "name": "LL_DriveMotorContrModulUDS",
+   "request": "0x7E6",
+   "response": "0x7EE",
+   "requestAll": "0x7E6",
+   "responseAll": "0x7EE"
+  },
+  {
+   "name": "LL_BatteRegulUDS",
+   "request": "0x728",
+   "response": "0x792",
+   "requestAll": "0x728",
+   "responseAll": "0x792"
+  },
+  {
+   "name": "LL_DoorElectDriveSideUDS",
+   "request": "0x74A",
+   "response": "0x7B4",
+   "requestAll": "0x74A",
+   "responseAll": "0x7B4"
+  },
+  {
+   "name": "LL_DoorElectPasseSideUDS",
+   "request": "0x74B",
+   "response": "0x7B5",
+   "requestAll": "0x74B",
+   "responseAll": "0x7B5"
+  },
+  {
+   "name": "LL_ParkiBrakeUDS",
+   "request": "0x752",
+   "response": "0x7BC",
+   "requestAll": "0x752",
+   "responseAll": "0x7BC"
+  },
+  {
+   "name": "LL_SteerAssisUDS",
+   "request": "0x712",
+   "response": "0x77C",
+   "requestAll": "0x712",
+   "responseAll": "0x77C"
+  },
+  {
+   "name": "LL_HeadlRegulUDS",
+   "request": "0x754",
+   "response": "0x7BE",
+   "requestAll": "0x754",
+   "responseAll": "0x7BE"
+  },
+  {
+   "name": "LL_TirePressMonit1UDS",
+   "request": "0x70B",
+   "response": "0x775",
+   "requestAll": "0x70B",
+   "responseAll": "0x775"
+  },
+  {
+   "name": "LL_SeatAdjusDriveSideUDS",
+   "request": "0x74C",
+   "response": "0x7B6",
+   "requestAll": "0x74C",
+   "responseAll": "0x7B6"
+  },
+  {
+   "name": "LL_CentrModulComfoSysteUDS",
+   "request": "0x70D",
+   "response": "0x777",
+   "requestAll": "0x70D",
+   "responseAll": "0x777"
+  },
+  {
+   "name": "LL_RadioUDS",
+   "request": "0x718",
+   "response": "0x782",
+   "requestAll": "0x718",
+   "responseAll": "0x782"
+  },
+  {
+   "name": "LL_NavigUDS",
+   "request": "0x76C",
+   "response": "0x7D6",
+   "requestAll": "0x76C",
+   "responseAll": "0x7D6"
+  },
+  {
+   "name": "LL_SoundSysteUDS",
+   "request": "0x76F",
+   "response": "0x7D9",
+   "requestAll": "0x76F",
+   "responseAll": "0x7D9"
+  },
+  {
+   "name": "LL_TVTunerUDS",
+   "request": "0x76D",
+   "response": "0x7D7",
+   "requestAll": "0x76D",
+   "responseAll": "0x7D7"
+  },
+  {
+   "name": "LL_TrailFunctUDS",
+   "request": "0x747",
+   "response": "0x7B1",
+   "requestAll": "0x747",
+   "responseAll": "0x7B1"
+  },
+  {
+   "name": "LL_SensoElectUDS",
+   "request": "0x721",
+   "response": "0x78B",
+   "requestAll": "0x721",
+   "responseAll": "0x78B"
+  },
+  {
+   "name": "LL_LaneChangAssisUDS",
+   "request": "0x74E",
+   "response": "0x7B8",
+   "requestAll": "0x74E",
+   "responseAll": "0x7B8"
+  },
+  {
+   "name": "LL_SpeciFunctUDS",
+   "request": "0x72C",
+   "response": "0x796",
+   "requestAll": "0x72C",
+   "responseAll": "0x796"
+  },
+  {
+   "name": "LL_InforContrUnit1UDS",
+   "request": "0x773",
+   "response": "0x7DD",
+   "requestAll": "0x773",
+   "responseAll": "0x7DD"
+  },
+  {
+   "name": "LL_PreteFrontRightUDS",
+   "request": "0x75F",
+   "response": "0x7C9",
+   "requestAll": "0x75F",
+   "responseAll": "0x7C9"
+  },
+  {
+   "name": "LL_BatteChargUDS",
+   "request": "0x765",
+   "response": "0x7CF",
+   "requestAll": "0x765",
+   "responseAll": "0x7CF"
+  },
+  {
+   "name": "LL_GearShiftContrModulUDS",
+   "request": "0x753",
+   "response": "0x7BD",
+   "requestAll": "0x753",
+   "responseAll": "0x7BD"
+  },
+  {
+   "name": "LL_HeadUpDisplUDS",
+   "request": "0x71B",
+   "response": "0x785",
+   "requestAll": "0x71B",
+   "responseAll": "0x785"
+  },
+  {
+   "name": "LL_NightVisioUDS",
+   "request": "0x727",
+   "response": "0x791",
+   "requestAll": "0x727",
+   "responseAll": "0x791"
+  },
+  {
+   "name": "LL_ArmreUDS",
+   "request": "0x739",
+   "response": "0x7A3",
+   "requestAll": "0x739",
+   "responseAll": "0x7A3"
+  },
+  {
+   "name": "LL_TelemUDS",
+   "request": "0x767",
+   "response": "0x7D1",
+   "requestAll": "0x767",
+   "responseAll": "0x7D1"
+  },
+  {
+   "name": "LL_OnBoardCamerUDS",
+   "request": "0x726",
+   "response": "0x790",
+   "requestAll": "0x726",
+   "responseAll": "0x790"
+  },
+  {
+   "name": "LL_ParkiAssisUDS",
+   "request": "0x70A",
+   "response": "0x774",
+   "requestAll": "0x70A",
+   "responseAll": "0x774"
+  },
+  {
+   "name": "LL_TelepUDS",
+   "request": "0x76B",
+   "response": "0x7D5",
+   "requestAll": "0x76B",
+   "responseAll": "0x7D5"
+  },
+  {
+   "name": "LL_SlidiDoorRightUDS",
+   "request": "0x734",
+   "response": "0x79E",
+   "requestAll": "0x734",
+   "responseAll": "0x79E"
+  },
+  {
+   "name": "LL_MultiContoSeatDriveSideUDS",
+   "request": "0x735",
+   "response": "0x79F",
+   "requestAll": "0x735",
+   "responseAll": "0x79F"
+  },
+  {
+   "name": "LL_MultiContoSeatPasseSideUDS",
+   "request": "0x736",
+   "response": "0x7A0",
+   "requestAll": "0x736",
+   "responseAll": "0x7A0"
+  },
+  {
+   "name": "LL_MultiContoSeatRearDriveSideUDS",
+   "request": "0x737",
+   "response": "0x7A1",
+   "requestAll": "0x737",
+   "responseAll": "0x7A1"
+  },
+  {
+   "name": "LL_AdaptCruisContr2UDS",
+   "request": "0x756",
+   "response": "0x7C0",
+   "requestAll": "0x756",
+   "responseAll": "0x7C0"
+  },
+  {
+   "name": "LL_CamerSysteRearViewUDS",
+   "request": "0x769",
+   "response": "0x7D3",
+   "requestAll": "0x769",
+   "responseAll": "0x7D3"
+  },
+  {
+   "name": "LL_BatteEnergContrModulUDS",
+   "request": "0x7E5",
+   "response": "0x7ED",
+   "requestAll": "0x7E5",
+   "responseAll": "0x7ED"
+  },
+  {
+   "name": "LL_DeckLidContrUnitUDS",
+   "request": "0x723",
+   "response": "0x78D",
+   "requestAll": "0x723",
+   "responseAll": "0x78D"
+  },
+  {
+   "name": "LL_MultiContoSeatRearPasseSideUDS",
+   "request": "0x738",
+   "response": "0x7A2",
+   "requestAll": "0x738",
+   "responseAll": "0x7A2"
+  },
+  {
+   "name": "LL_DashBoardDisplUnitUDS",
+   "request": "0x716",
+   "response": "0x780",
+   "requestAll": "0x716",
+   "responseAll": "0x780"
+  },
+  {
+   "name": "LL_ImageProceElectUDS",
+   "request": "0x758",
+   "response": "0x7C2",
+   "requestAll": "0x758",
+   "responseAll": "0x7C2"
+  },
+  {
+   "name": "LL_CentrModulComfoSyste2UDS",
+   "request": "0x745",
+   "response": "0x7AF",
+   "requestAll": "0x745",
+   "responseAll": "0x7AF"
+  },
+  {
+   "name": "LL_PreteFrontLeftUDS",
+   "request": "0x75E",
+   "response": "0x7C8",
+   "requestAll": "0x75E",
+   "responseAll": "0x7C8"
+  },
+  {
+   "name": "LL_FrontSensoDriveAssisSysteUDS",
+   "request": "0x74F",
+   "response": "0x7B9",
+   "requestAll": "0x74F",
+   "responseAll": "0x7B9"
+  },
+  {
+   "name": "LL_MicroContrUnitUDS",
+   "request": "0x763",
+   "response": "0x7CD",
+   "requestAll": "0x763",
+   "responseAll": "0x7CD"
+  },
+  {
+   "name": "LL_InfotInterUDS",
+   "request": "0x749",
+   "response": "0x7B3",
+   "requestAll": "0x749",
+   "responseAll": "0x7B3"
+  },
+  {
+   "name": "LL_AccesStartInterUDS",
+   "request": "0x732",
+   "response": "0x79C",
+   "requestAll": "0x732",
+   "responseAll": "0x79C"
+  },
+  {
+   "name": "LL_ExterCommuInterUDS",
+   "request": "0x76B",
+   "response": "0x7D5",
+   "requestAll": "0x76B",
+   "responseAll": "0x7D5"
+  },
+  {
+   "name": "LL_ElectRoofContr2UDS",
+   "request": "0x73D",
+   "response": "0x7A7",
+   "requestAll": "0x73D",
+   "responseAll": "0x7A7"
+  },
+  {
+   "name": "LL_ActuaForStrucBorneSoundUDS",
+   "request": "0x71C",
+   "response": "0x786",
+   "requestAll": "0x71C",
+   "responseAll": "0x786"
+  },
+  {
+   "name": "LL_AuxilDisplContrUnitUDS",
+   "request": "0x73C",
+   "response": "0x7A6",
+   "requestAll": "0x73C",
+   "responseAll": "0x7A6"
+  },
+  {
+   "name": "LL_WheelBrakeRearRightUDS",
+   "request": "0x720",
+   "response": "0x78A",
+   "requestAll": "0x720",
+   "responseAll": "0x78A"
+  },
+  {
+   "name": "LL_AssemMountUDS",
+   "request": "0x72E",
+   "response": "0x798",
+   "requestAll": "0x72E",
+   "responseAll": "0x798"
+  },
+  {
+   "name": "LL_WheelBrakeRearLeftUDS",
+   "request": "0x71F",
+   "response": "0x789",
+   "requestAll": "0x71F",
+   "responseAll": "0x789"
+  },
+  {
+   "name": "LL_DoorElectRearDriveSideUDS",
+   "request": "0x73E",
+   "response": "0x7A8",
+   "requestAll": "0x73E",
+   "responseAll": "0x7A8"
+  },
+  {
+   "name": "LL_ReducContrModulUDS",
+   "request": "0x72A",
+   "response": "0x794",
+   "requestAll": "0x72A",
+   "responseAll": "0x794"
+  },
+  {
+   "name": "LL_DoorElectRearPasseSideUDS",
+   "request": "0x73F",
+   "response": "0x7A9",
+   "requestAll": "0x73F",
+   "responseAll": "0x7A9"
+  },
+  {
+   "name": "LL_SensoBrakeSysteUDS",
+   "request": "0x762",
+   "response": "0x7CC",
+   "requestAll": "0x762",
+   "responseAll": "0x7CC"
+  }
+ ]
+}

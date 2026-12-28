@@ -25,3 +25,15 @@ mmap-input.bin
 mmap-output.bin
 audit.jsonl
 engine.log.jsonl
+
+# Android / Gradle (mobile/)
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+mobile/captures/
+mobile/.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
